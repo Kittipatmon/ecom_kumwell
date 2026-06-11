@@ -16,10 +16,10 @@ class RepositoryServiceProvider extends ServiceProvider
 {
     public function register(): void
     {
-        $this->app->bind(ProductRepositoryInterface::class, ProductRepository::class);
-        $this->app->bind(OrderRepositoryInterface::class, OrderRepository::class);
-        $this->app->bind(CategoryRepositoryInterface::class, CategoryRepository::class);
-        $this->app->bind(PromotionRepositoryInterface::class, PromotionRepository::class);
+        $this->app->bind(ProductRepositoryInterface::class, \App\Repositories\Mock\MockProductRepository::class);
+        $this->app->bind(OrderRepositoryInterface::class, \App\Repositories\Mock\MockOrderRepository::class);
+        $this->app->bind(CategoryRepositoryInterface::class, \App\Repositories\Mock\MockCategoryRepository::class);
+        $this->app->bind(PromotionRepositoryInterface::class, \App\Repositories\Mock\MockPromotionRepository::class);
     }
 
     public function boot(): void

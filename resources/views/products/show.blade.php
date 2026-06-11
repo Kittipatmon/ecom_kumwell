@@ -93,28 +93,7 @@
         </div>
 
         <!-- 2. Sticky Premium Navigation -->
-        <header class="sticky top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-100 shadow-sm transition-all duration-300">
-            <div class="max-w-7xl mx-auto px-8 py-4.5 flex items-center justify-between">
-                <!-- Brand Logo (Kumwell Logo) -->
-                <a href="/" class="flex items-center group">
-                    <img src="/images/footer_logo_2x.webp" alt="Kumwell Logo" class="h-10 object-contain w-auto brightness-0">
-                </a>
-
-                <!-- Desktop Nav Links -->
-                <nav class="hidden md:flex items-center gap-8 text-sm">
-                    <a href="/" id="nav-home" data-translate="nav_home" class="text-slate-600 hover:text-brand-primary transition-colors tracking-wide font-medium">หน้าแรก</a>
-                    <a href="/#products" id="nav-products" data-translate="nav_products" class="text-slate-600 hover:text-brand-primary transition-colors tracking-wide font-medium">สินค้าทั้งหมด</a>
-                    <a href="{{ route('contact') }}" id="nav-contact" data-translate="nav_contact" class="text-slate-600 hover:text-brand-primary transition-colors tracking-wide font-medium">ติดต่อเรา</a>
-                    
-                    <!-- Language Toggle Button -->
-                    <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-slate-800 border border-slate-200 hover:border-brand-primary rounded transition-all duration-300">
-                        <span id="lang-indicator">TH</span>
-                    </button>
-
-                    <a href="{{ route('login') }}" id="nav-login" data-translate="nav_login" class="px-5 py-2 text-xs font-bold tracking-wider text-slate-800 border border-slate-200 hover:border-brand-primary hover:text-brand-primary rounded transition-all duration-300">เข้าสู่ระบบ</a>
-                </nav>
-            </div>
-        </header>
+        @include('layouts.navigation', ['theme' => 'light'])
 
         <!-- Main Product Section -->
         <main class="py-12">
@@ -419,12 +398,35 @@
 
             let currentLang = 'th';
 
+            // Toggle mobile drawer menu state and body overflow
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                const path = document.getElementById('menu-icon-path');
+                if (!menu) return;
+                const isClosed = menu.classList.contains('translate-x-full');
+                
+                if (isClosed) {
+                    menu.classList.remove('translate-x-full');
+                    menu.classList.add('translate-x-0');
+                    document.body.classList.add('overflow-hidden');
+                    if (path) path.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Transition to X close icon
+                } else {
+                    menu.classList.remove('translate-x-0');
+                    menu.classList.add('translate-x-full');
+                    document.body.classList.remove('overflow-hidden');
+                    if (path) path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Transition to hamburger icon
+                }
+            }
+
             function applyLanguage(lang) {
                 currentLang = lang;
                 localStorage.setItem('preferredLang', currentLang);
                 document.documentElement.lang = currentLang;
-                const indicator = document.getElementById('lang-indicator');
-                if (indicator) indicator.textContent = currentLang.toUpperCase();
+                
+                // Update all elements with the language indicator class
+                document.querySelectorAll('.lang-indicator-val').forEach(el => {
+                    el.textContent = currentLang.toUpperCase();
+                });
                 
                 document.querySelectorAll('[data-translate]').forEach(el => {
                     const key = el.getAttribute('data-translate');

@@ -168,56 +168,36 @@
     </head>
     <body class="bg-brand-bg text-brand-ink min-h-screen selection:bg-brand-primary/20 selection:text-brand-ink overflow-x-hidden">
 
-        <!-- Top Navigation -->
-        <header class="absolute top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-            {{-- <header class="fixed top-0 left-0 right-0 z-50 transition-[background-color,backdrop-filter,box-shadow] duration-300 bg-transparent will-change-auto"></header> --}}
-            <div class="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
-                <!-- Brand Logo (Kumwell Logo) -->
-                <a href="#" class="flex items-center group">
-                    <img src="/images/footer_logo_2x.webp" alt="Kumwell Logo" class="h-10 object-contain w-auto brightness-0 invert">
-                </a>
-
-                <!-- Desktop Nav Links (Home, All Product, Order Tracking, Contact) -->
-                <nav class="hidden md:flex items-center gap-8 text-sm">
-                    <a href="#hero" id="nav-home" data-translate="nav_home" class="text-white border-b-2 border-white pb-1 font-semibold tracking-wide">หน้าแรก</a>
-                    <a href="#products" id="nav-products" data-translate="nav_products" class="text-white/85 hover:text-white transition-colors tracking-wide font-medium">สินค้าทั้งหมด</a>
-                    <a href="{{ route('contact') }}" id="nav-contact" data-translate="nav_contact" class="text-white/85 hover:text-white transition-colors tracking-wide font-medium">ติดต่อเรา</a>
-                    
-                    <!-- Language Toggle Button -->
-                    <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-white/90 border border-white/20 hover:border-white/40 rounded transition-all duration-300">
-                        <span id="lang-indicator">TH</span>
-                    </button>
-
-                    <a href="{{ route('login') }}" id="nav-login" data-translate="nav_login" class="px-5 py-2 text-xs font-bold tracking-wider text-white border border-white/40 hover:border-brand-primary hover:text-brand-primary rounded transition-all duration-300">เข้าสู่ระบบ</a>
-                </nav>
-            </div>
-        </header>
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        <!-- HEADER & NAVIGATION -->
+        <!-- ════════════════════════════════════════════════════════════════ -->
+        @include('layouts.navigation', ['theme' => 'dark'])
 
         <!-- Hero Section -->
-        <section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-brand-ink z-10">
+        <section id="hero" class="relative min-h-screen flex items-center overflow-hidden bg-brand-ink z-10 py-20 lg:py-0">
             <!-- Background Image with Overlay -->
             <div class="absolute inset-0 z-0 overflow-hidden">
                 <img id="hero-bg" src="/images/bg_living_room.png" alt="Luxury Living Room Smart AC Background" class="w-full h-[120%] object-cover will-change-transform" style="transform: translateY(0px); top: -10%;">
-                <div class="absolute inset-0 bg-gradient-to-r from-black/50 via-black/20 to-black/45"></div>
+                <div class="absolute inset-0 bg-gradient-to-r from-black/60 via-black/35 to-black/55"></div>
             </div>
 
             <!-- Content Container -->
-            <div class="relative z-10 w-full max-w-8xl mx-auto px-40 flex items-center justify-between gap-12">
+            <div class="relative z-10 w-full max-w-8xl mx-auto px-6 sm:px-12 md:px-16 lg:px-24 xl:px-40 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-8">
 
-                <!-- LEFT: Hero Text — ชิดซ้ายสุด -->
-                <div class="hero-text w-auto space-y-6 text-left">
+                <!-- LEFT: Hero Text -->
+                <div class="hero-text w-full lg:w-1/2 space-y-6 text-center lg:text-left">
                     <h1 class="text-white font-extrabold leading-[0.95] tracking-normal uppercase select-none">
-                        <span data-translate="hero_title_1" class="text-6xl sm:text-7xl lg:text-[7.5rem] block">ระบบความเย็น</span>
-                        <span data-translate="hero_title_2" class="text-6xl sm:text-7xl lg:text-[7.5rem] block">อัจฉริยะ</span>
+                        <span data-translate="hero_title_1" class="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] block">ระบบความเย็น</span>
+                        <span data-translate="hero_title_2" class="text-4xl sm:text-6xl md:text-7xl lg:text-[5.5rem] xl:text-[6.5rem] block mt-1">อัจฉริยะ</span>
                     </h1>
-                    <p data-translate="hero_subtitle" class="text-white/95 text-xs sm:text-sm lg:text-base font-normal tracking-[0.15em] uppercase leading-relaxed text-pretty">
+                    <p data-translate="hero_subtitle" class="text-white/90 text-xs sm:text-sm lg:text-base font-normal tracking-[0.15em] uppercase leading-relaxed text-pretty max-w-xl mx-auto lg:mx-0">
                         เครื่องปรับอากาศ • ระบบฟอกอากาศสะอาด • ควบคุมสภาพแวดล้อมสมบูรณ์แบบ
                     </p>
                 </div>
 
-                <!-- RIGHT: Product Image — ชิดขวาสุด -->
-                <div class="hero-image flex items-center justify-end">
-                    <img src="/images/3in1.png" alt="Smart Cooling Products" class="w-auto max-w-lg object-contain drop-shadow-2xl">
+                <!-- RIGHT: Product Image -->
+                <div class="hero-image w-full lg:w-1/2 flex items-center justify-center lg:justify-end">
+                    <img src="/images/3in1.png" alt="Smart Cooling Products" class="w-3/4 sm:w-2/3 lg:w-full max-w-md object-contain drop-shadow-2xl">
                 </div>
 
             </div>
@@ -237,8 +217,8 @@
                 <img src="/images/plant_olive.png" alt="Olive plant accent" class="w-full h-auto object-contain">
             </div> --}}
             <div class="max-w-7xl mx-auto px-8 text-center space-y-3">
-                <span data-translate="cat_sub" class="text-[10px] font-bold text-brand-primary tracking-[0.3em] uppercase block">ความเชี่ยวชาญเฉพาะทาง</span>
-                <h3 data-translate="cat_title" class="text-3xl sm:text-4xl font-light tracking-[0.15em] text-brand-ink uppercase leading-tight">
+                <span data-translate="cat_sub" class="text-[10px] font-bold text-brand-primary tracking-[0.2em] sm:tracking-[0.3em] uppercase block">ความเชี่ยวชาญเฉพาะทาง</span>
+                <h3 data-translate="cat_title" class="text-3xl sm:text-4xl font-light tracking-widest sm:tracking-[0.15em] text-brand-ink uppercase leading-tight text-balance mx-auto max-w-4xl">
                     นวัตกรรมควบคุมสภาพอากาศและบำบัดอากาศสะอาด
                 </h3>
                 <div class="w-8 h-[1px] bg-brand-ink/20 mx-auto mt-6" aria-hidden="true"></div>
@@ -304,19 +284,19 @@
             <div class="max-w-7xl mx-auto px-8 relative z-10 space-y-16">
                 
                 <!-- Promo Banners Carousel -->
-                <div class="relative w-full max-w-[1280px] mx-auto overflow-hidden rounded-2xl shadow-md border border-slate-100/50 bg-white group">
+                <div class="relative w-[calc(100%+4rem)] -mx-8 sm:w-full sm:mx-auto max-w-[1280px] overflow-hidden sm:rounded-2xl sm:shadow-md sm:border sm:border-slate-100/50 bg-white group">
                     <!-- Slides Container -->
                     <div id="promo-slider" class="flex transition-transform duration-700 ease-out will-change-transform" style="transform: translateX(0%);">
                         <!-- Slide 1 -->
-                        <div class="w-full shrink-0 relative aspect-[1280/200] bg-white">
+                        <div class="w-full shrink-0 relative aspect-[1280/360] sm:aspect-[1280/200] bg-white">
                             <img src="/images/1 (2).png" alt="Promotion 1" class="w-full h-full object-cover block">
                         </div>
                         <!-- Slide 2 -->
-                        <div class="w-full shrink-0 relative aspect-[1280/200] bg-white">
+                        <div class="w-full shrink-0 relative aspect-[1280/360] sm:aspect-[1280/200] bg-white">
                             <img src="/images/1 (1).png" alt="Promotion 2" class="w-full h-full object-cover block">
                         </div>
                         <!-- Slide 3 -->
-                        <div class="w-full shrink-0 relative aspect-[1280/200] bg-white">
+                        <div class="w-full shrink-0 relative aspect-[1280/360] sm:aspect-[1280/200] bg-white">
                             <img src="/images/1 (3).png" alt="Promotion 3" class="w-full h-full object-cover block">
                         </div>
                     </div>
@@ -458,11 +438,11 @@
                     </button>
 
                     <!-- Scrollable Row -->
-                    <div id="cards-carousel" class="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] px-1">
+                    <div id="cards-carousel" class="flex gap-4 sm:gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory py-4 scrollbar-none [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none] -mx-4 px-4 md:-mx-0 md:px-1">
                         @foreach($promotions as $promo)
                             @if(Str::contains(Str::lower($promo->name), 'grand'))
                                 <!-- Card 1: Orange/Grand Opening -->
-                                <div class="snap-start shrink-0 w-[290px] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
+                                <div class="snap-start shrink-0 w-[85vw] max-w-[280px] sm:max-w-none sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
                                     <!-- Background Image & Overlay -->
                                     <div class="absolute inset-0 z-0 overflow-hidden">
                                         <img src="/images/category_furniture.png" alt="Grand Opening" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
@@ -499,7 +479,7 @@
                                 </div>
                             @else
                                 <!-- Card 2: Deep Plum/Mid-Year -->
-                                <div class="snap-start shrink-0 w-[290px] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
+                                <div class="snap-start shrink-0 w-[85vw] max-w-[280px] sm:max-w-none sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
                                     <!-- Background Image & Overlay -->
                                     <div class="absolute inset-0 z-0 overflow-hidden">
                                         <img src="/images/bg_bathroom.png" alt="Mid-Year Super" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
@@ -538,7 +518,7 @@
                         @endforeach
 
                         <!-- Card 3: VIP Service (Static Feature Card) -->
-                        <div class="snap-start shrink-0 w-[290px] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
+                        <div class="snap-start shrink-0 w-[85vw] max-w-[280px] sm:max-w-none sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
                             <!-- Background Image & Overlay -->
                             <div class="absolute inset-0 z-0 overflow-hidden">
                                 <img src="/images/category_floor_wall.png" alt="VIP Service" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
@@ -571,7 +551,7 @@
                         </div>
 
                         <!-- Card 4: VIP Installation / Member Benefits (Static Feature Card) -->
-                        <div class="snap-start shrink-0 w-[290px] sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
+                        <div class="snap-start shrink-0 w-[85vw] max-w-[280px] sm:max-w-none sm:w-[calc(50%-12px)] md:w-[calc(33.333%-16px)] h-[180px] p-5 flex flex-col justify-between relative rounded-2xl overflow-hidden text-white shadow-sm hover:shadow-lg transition-all duration-300 group">
                             <!-- Background Image & Overlay -->
                             <div class="absolute inset-0 z-0 overflow-hidden">
                                 <img src="/images/category_kitchen.png" alt="Kumwell Club" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-110">
@@ -776,11 +756,11 @@
                         </div>
                     </div>
 
-                    <div class="pt-6 flex items-center gap-4">
-                        <a href="{{ route('products.show', 1) }}" class="inline-block px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
+                    <div class="pt-6 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        <a href="{{ route('products.show', 1) }}" class="inline-block w-full sm:w-auto text-center px-8 sm:px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
                             Inquire Now
                         </a>
-                        <a href="{{ route('certifications.index') }}" class="inline-block px-10 py-3.5 text-xs font-bold tracking-widest text-cyan-400 border border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-400/10 rounded transition-all duration-300 uppercase">
+                        <a href="{{ route('certifications.index') }}" class="inline-block w-full sm:w-auto text-center px-8 sm:px-10 py-3.5 text-xs font-bold tracking-widest text-cyan-400 border border-cyan-400/40 hover:border-cyan-400 hover:bg-cyan-400/10 rounded transition-all duration-300 uppercase">
                             View Certifications
                         </a>
                     </div>
@@ -836,8 +816,8 @@
                         </div>
                     </div>
 
-                    <div class="pt-6">
-                        <a href="{{ route('products.show', 2) }}" class="inline-block px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
+                    <div class="pt-6 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        <a href="{{ route('products.show', 2) }}" class="inline-block w-full sm:w-auto text-center px-8 sm:px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
                             Inquire Now
                         </a>
                     </div>
@@ -893,8 +873,8 @@
                         </div>
                     </div>
 
-                    <div class="pt-6">
-                        <a href="{{ route('products.show', 3) }}" class="inline-block px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
+                    <div class="pt-6 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                        <a href="{{ route('products.show', 3) }}" class="inline-block w-full sm:w-auto text-center px-8 sm:px-10 py-3.5 text-xs font-bold tracking-widest text-white border border-white/20 hover:border-white hover:bg-white hover:text-black rounded transition-all duration-300 uppercase">
                             Inquire Now
                         </a>
                     </div>
@@ -1302,12 +1282,35 @@
 
         let currentLang = 'th';
 
+        // Toggle mobile drawer menu state and body overflow
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const path = document.getElementById('menu-icon-path');
+            if (!menu) return;
+            const isClosed = menu.classList.contains('translate-x-full');
+            
+            if (isClosed) {
+                menu.classList.remove('translate-x-full');
+                menu.classList.add('translate-x-0');
+                document.body.classList.add('overflow-hidden');
+                if (path) path.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Transition to X close icon
+            } else {
+                menu.classList.remove('translate-x-0');
+                menu.classList.add('translate-x-full');
+                document.body.classList.remove('overflow-hidden');
+                if (path) path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Transition to hamburger icon
+            }
+        }
+
         function applyLanguage(lang) {
             currentLang = lang;
             localStorage.setItem('preferredLang', currentLang);
             document.documentElement.lang = currentLang;
-            const indicator = document.getElementById('lang-indicator');
-            if (indicator) indicator.textContent = currentLang.toUpperCase();
+            
+            // Update all elements with the language indicator class
+            document.querySelectorAll('.lang-indicator-val').forEach(el => {
+                el.textContent = currentLang.toUpperCase();
+            });
             
             document.querySelectorAll('[data-translate]').forEach(el => {
                 const key = el.getAttribute('data-translate');

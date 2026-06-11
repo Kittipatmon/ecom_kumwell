@@ -288,3 +288,5 @@ erDiagram
 ---
 
 *หมายเหตุ: ข้อมูลตัวอย่างสินค้าและการจับคู่แบรนด์ได้รับการกำหนดค่าผ่านระบบ [DatabaseSeeder](file:///c:/xampp/htdocs/kumwell_ecommerce/database/seeders/DatabaseSeeder.php) เรียบร้อยแล้ว ซึ่งประกอบไปด้วยสินค้ากลุ่มเครื่องกรองอากาศอัจฉริยะอย่าง JONIX Cube และแผงกรองอากาศอาคารขนาดใหญ่*
+
+

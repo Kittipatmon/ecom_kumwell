@@ -77,28 +77,7 @@
         <!-- ═══════════════════════════════════════════════════════════════
              Top Navigation — identical to welcome.blade.php
              ═══════════════════════════════════════════════════════════════ -->
-        <header id="site-header" class="absolute top-0 left-0 right-0 z-50 transition-all duration-300 bg-transparent">
-            <div class="max-w-7xl mx-auto px-8 py-6 flex items-center justify-between">
-                <!-- Brand Logo -->
-                <a href="{{ route('home') }}" class="flex items-center group" aria-label="Kumwell — หน้าแรก">
-                    <img src="/images/footer_logo_2x.webp" alt="Kumwell Logo" class="h-10 object-contain w-auto brightness-0 invert">
-                </a>
-
-                <!-- Desktop Nav -->
-                <nav class="hidden md:flex items-center gap-8 text-sm" aria-label="เมนูหลัก">
-                    <a href="{{ route('home') }}" id="nav-home" data-translate="nav_home" class="text-white/85 hover:text-white transition-colors tracking-wide font-medium">หน้าแรก</a>
-                    <a href="{{ route('home') }}#products" id="nav-products" data-translate="nav_products" class="text-white/85 hover:text-white transition-colors tracking-wide font-medium">สินค้าทั้งหมด</a>
-                    <a href="{{ route('contact') }}" id="nav-contact" data-translate="nav_contact" class="text-white border-b-2 border-white pb-1 font-semibold tracking-wide" aria-current="page">ติดต่อเรา</a>
-                    
-                    <!-- Language Toggle Button -->
-                    <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-white/90 border border-white/20 hover:border-white/40 rounded transition-all duration-300">
-                        <span id="lang-indicator">TH</span>
-                    </button>
-
-                    <a href="{{ route('login') }}" id="nav-login" data-translate="nav_login" class="px-5 py-2 text-xs font-bold tracking-wider text-white border border-white/40 hover:border-brand-primary hover:text-brand-primary rounded transition-all duration-300">เข้าสู่ระบบ</a>
-                </nav>
-            </div>
-        </header>
+        @include('layouts.navigation', ['theme' => 'dark'])
 
         <!-- ═══════════════════════════════════════════════════════════════
              Hero — full-bleed photo + overlay, identical pattern to welcome
@@ -451,12 +430,35 @@
 
             let currentLang = 'th';
 
+            // Toggle mobile drawer menu state and body overflow
+            function toggleMobileMenu() {
+                const menu = document.getElementById('mobile-menu');
+                const path = document.getElementById('menu-icon-path');
+                if (!menu) return;
+                const isClosed = menu.classList.contains('translate-x-full');
+                
+                if (isClosed) {
+                    menu.classList.remove('translate-x-full');
+                    menu.classList.add('translate-x-0');
+                    document.body.classList.add('overflow-hidden');
+                    if (path) path.setAttribute('d', 'M6 18L18 6M6 6l12 12'); // Transition to X close icon
+                } else {
+                    menu.classList.remove('translate-x-0');
+                    menu.classList.add('translate-x-full');
+                    document.body.classList.remove('overflow-hidden');
+                    if (path) path.setAttribute('d', 'M4 6h16M4 12h16M4 18h16'); // Transition to hamburger icon
+                }
+            }
+
             function applyLanguage(lang) {
                 currentLang = lang;
                 localStorage.setItem('preferredLang', currentLang);
                 document.documentElement.lang = currentLang;
-                const indicator = document.getElementById('lang-indicator');
-                if (indicator) indicator.textContent = currentLang.toUpperCase();
+                
+                // Update all elements with the language indicator class
+                document.querySelectorAll('.lang-indicator-val').forEach(el => {
+                    el.textContent = currentLang.toUpperCase();
+                });
                 
                 document.querySelectorAll('[data-translate]').forEach(el => {
                     const key = el.getAttribute('data-translate');

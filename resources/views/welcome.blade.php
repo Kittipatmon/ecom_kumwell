@@ -196,8 +196,13 @@
                 </div>
 
                 <!-- RIGHT: Product Image -->
-                <div class="hero-image w-full lg:w-1/2 flex items-center justify-center lg:justify-end">
-                    <img src="/images/3in1.png" alt="Smart Cooling Products" class="w-3/4 sm:w-2/3 lg:w-full max-w-md object-contain drop-shadow-2xl">
+                <div class="hero-image w-full lg:w-1/2 flex items-center justify-center lg:justify-end mt-8 lg:mt-0">
+                    <div class="relative w-[80%] sm:w-[85%] lg:w-[115%] xl:w-[125%] max-w-[18rem] sm:max-w-lg lg:max-w-2xl xl:max-w-4xl transform lg:translate-x-8 xl:translate-x-16 scale-100 lg:scale-125">
+                        <!-- Soft Mist / Glow Effect -->
+                        <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[160%] h-[160%] pointer-events-none z-0 mix-blend-screen" style="background: radial-gradient(circle at center, rgba(255, 255, 255, 0.7) 0%, rgba(186, 230, 253, 0.4) 30%, transparent 65%);"></div>
+                        <!-- Product Image (Enlarged) -->
+                        <img src="/images/3in1.png" alt="Smart Cooling Products" class="relative z-10 w-full object-contain drop-shadow-2xl">
+                    </div>
                 </div>
 
             </div>

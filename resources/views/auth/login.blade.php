@@ -117,25 +117,26 @@
             </div>
 
             <!-- Right Pane: Auth Forms (No scroll on desktop, perfectly centered) -->
-            <div class="w-full md:w-1/2 flex flex-col justify-between p-6 sm:p-10 bg-[#fafbfc] h-full overflow-y-auto">
+            <div class="w-full md:w-1/2 flex flex-col justify-between px-6 pt-16 pb-8 sm:p-12 sm:pt-16 bg-[#fafbfc] h-full overflow-y-auto">
                 
                 <!-- Top bar -->
-                <div class="flex items-center justify-between mb-4 shrink-0">
+                <div class="flex items-center justify-between mb-8 sm:mb-6 shrink-0">
                     <!-- Brand logo for mobile -->
                     <a href="{{ route('home') }}" class="flex items-center group md:hidden" aria-label="Kumwell — Home">
                         <img src="/images/footer_logo_2x.webp" alt="Kumwell Logo" class="h-8 object-contain w-auto brightness-0">
                     </a>
                     <div class="hidden md:block"></div>
                     
-                    <div class="flex items-center gap-4">
+                    <div class="flex items-center gap-3 sm:gap-4">
                         <!-- Language Toggle Button -->
-                        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1 text-xs font-bold text-slate-800 border border-slate-200 hover:border-brand-primary rounded transition-all duration-300">
+                        <button onclick="toggleLanguage()" class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold text-slate-800 border border-slate-200 hover:border-brand-primary rounded transition-all duration-300">
                             <span id="lang-indicator">TH</span>
                         </button>
 
-                        <a href="{{ route('home') }}" id="nav-back-home" data-translate="nav_back_home" class="text-brand-ink/50 hover:text-brand-ink/80 text-xs transition-colors flex items-center gap-1.5 font-medium">
-                            <i class="fi fi-rr-arrow-left flex items-center text-xs" aria-hidden="true"></i>
-                            Back to Home
+                        <!-- Prominent Back to Home Button -->
+                        <a href="{{ route('home') }}" id="nav-back-home" class="px-4 py-1.5 text-xs font-bold tracking-wide text-slate-800 border border-slate-200 hover:border-brand-primary hover:text-brand-primary rounded transition-all duration-300 flex items-center gap-2 shadow-sm bg-white">
+                            <i class="fi fi-rr-arrow-left text-xs flex items-center mt-[1px]" aria-hidden="true"></i>
+                            <span data-translate="nav_back_home">Back to Home</span>
                         </a>
                     </div>
                 </div>
